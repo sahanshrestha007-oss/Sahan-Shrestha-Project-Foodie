@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Foodie Club - Delicious food for every mood</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Preloader */
+      #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fdb913;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease;
+      }
+
+      #preloader.fade-out {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .preloader-content {
+        text-align: center;
+      }
+
+      .preloader-content h1 {
+        font-size: 3rem;
+        color: #000;
+        margin-bottom: 20px;
+        animation: pulse 1.5s infinite;
+      }
+
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(0, 0, 0, 0.1);
+        border-top: 5px solid #000;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 0 auto;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      /* Navigation Bar */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(253, 185, 19, 0.95);
+        bac nav.scrolled {
+        background: rgba(253, 185, 19, 0.98);
+        padding: 0.8rem 5%;
+      }kdrop-filter: blur(10px);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+     
+
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #000;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: #000;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 0;
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #000;
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: #000;
+        transition: all 0.3s ease;
+      }
+
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 8px);
+      }
+
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -7px);
+      }
+
+      /* Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #fdb913 0%, #ffcd4a 100%);
+        padding: 150px 5% 80px;
+        text-align: center;
+        margin-top: 70px;
+      }
+
+      .hero h1 {
+        font-size: 4rem;
+        color: #000;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        color: #333;
+        margin-bottom: 40px;
+      }
+
+      .hero-image {
+        max-width: 600px;
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        margin-bottom: 30px;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        padding: 15px 35px;
+        background: #000;
+        color: #fdb913;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        border: 2px solid #000;
+      }
+
+      .btn:hover {
+        background: #fdb913;
+        color: #000;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: #000;
+      }
+
+      /* About Section */
+      .about {
+        padding: 80px 5%;
+        background: #f8f8f8;
+      }
+
+      .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .about-image {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .about-content h2 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .about-content p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+      }
+
+      /* Taste Section */
+      .taste {
+        padding: 80px 5%;
+        background: #fff;
+      }
+
+      .taste-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .taste-content h2 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      .taste-content h2 span {
+        color: #fdb913;
+      }
+
+      .taste-content p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      .taste-features {
+        background: #fdb913;
+        padding: 40px;
+        border-radius: 20px;
+      }
+
+      .feature-item {
+        margin-bottom: 30px;
+      }
+
+      .feature-number {
+        width: 40px;
+        height: 40px;
+        background: #000;
+        color: #fdb913;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .feature-item h3 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+      }
+
+      .feature-item p {
+        font-size: 0.95rem;
+        color: #333;
+      }
+
+      /* Menu Section */
+      .menu {
+        padding: 80px 5%;
+        background: #fdb913;
+      }
+
+      .menu h2 {
+        font-size: 3rem;
+        margin-bottom: 10px;
+      }
+
+      .menu h2 span {
+        color: #fff;
+      }
+
+      .menu-grid {
+        max-width: 1200px;
+        margin: 40px auto 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+      }
+
+      .menu-card {
+        background: #fff;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .menu-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .menu-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .menu-card-content {
+        padding: 20px;
+      }
+
+      .menu-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+
+      .menu-card p {
+        color: #666;
+        font-size: 0.95rem;
+      }
+
+      /* Community Section */
+      .community {
+        padding: 80px 5%;
+        background: #f8f8f8;
+        text-align: center;
+      }
+
+      .community h2 {
+        font-size: 3rem;
+        margin-bottom: 50px;
+      }
+
+      .community h2 span {
+        color: #fdb913;
+      }
+
+      .community-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+      }
+
+      .community-card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .community-card img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        object-fit: cover;
+      }
+
+      .community-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+      }
+
+      .community-card p {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Footer */
+      footer {
+        background: #fdb913;
+        padding: 60px 5% 30px;
+        text-align: center;
+      }
+
+      footer h2 {
+        font-size: 2.5rem;
+        margin-bottom: 40px;
+      }
+
+      .footer-info {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .footer-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+      }
+
+      .footer-info p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      .footer-bottom {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 2px solid rgba(0, 0, 0, 0.1);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: flex;
+        }
+
+        .nav-links {
+          position: fixed;
+          right: -100%;
+          top: 70px;
+          flex-direction: column;
+          background: rgba(253, 185, 19, 0.98);
+          width: 100%;
+          text-align: center;
+          transition: 0.3s;
+          padding: 2rem 0;
+          gap: 1rem;
+        }
+
+        .nav-links.active {
+          right: 0;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero p {
+          font-size: 1.1rem;
+        }
+
+        .about-container,
+        .taste-container {
+          grid-template-columns: 1fr;
+        }
+
+        .taste-container .taste-content {
+          order: 2;
+        }
+
+        .about-content h2,
+        .taste-content h2,
+        .menu h2,
+        .community h2 {
+          font-size: 2rem;
+        }
+
+        .preloader-content h1 {
+          font-size: 2rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .logo {
+          font-size: 1.3rem;
+        }
+
+        .fb-icon {
+          color: #1877f2;
+          font-size: 28px;
+          text-decoration: none;
+        }
+
+        .fb-icon:hover {
+          color: #0f5dc4;
+        }
+        .social-icons a {
+          font-size: 28px;
+          margin: 0 10px;
+          text-decoration: none;
+          transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+          transform: translateY(-5px);
+        }
+
+        .youtube {
+          color: #ff0000;
+        }
+        .linkedin {
+          color: #0a66c2;
+        }
+        .instagram {
+          color: #e4405f;
+        }
+      }
+
+      .social_media {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+        padding: 0;
+        margin-top: 15px;
+        justify-content: center;
+        align-items: center;
+      }
+      .social_media li a {
+        width: 45px;
+        height: 45px;
+        background: #f5f5f5;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        text-decoration: none;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+      .social-media li a:hover {
+        transform: scale(1.2);
+      }
+
+      .facebook {
+        color: #1877f2;
+      }
+      .youtube {
+        color: #ff0000;
+      }
+      .linkedin {
+        color: #0a66c2;
+      }
+      .instagram {
+        color: #e4405f;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="preloader-content">
+        <h1>The Foodie Club</h1>
+        <div class="spinner"></div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+      <a href="#" class="logo">The Foodie Club</a>
+      <div class="menu-toggle" id="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#rating">Rating</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <h1>The Foodie Club</h1>
+      <p>Delicious food for every mood</p>
+      <img
+        src="https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?w=600&h=400&fit=crop"
+        alt="Delicious Bowl"
+        class="hero-image"
+      />
+      <div class="hero-buttons">
+        <a href="mailto:Angrybird12fly@gmail.com" class="btn">BOOK A TABLE</a>
+        <a href="#menu" class="btn btn-outline">VIEW OUR MENU</a>
+        <a href="#about" class="btn btn-outline">ABOUT US</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="about-container">
+        <img
+          src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=500&h=600&fit=crop"
+          alt="Burgers"
+          class="about-image"
+        />
+        <div class="about-content">
+          <h2>About Us</h2>
+          <p>
+            We have been serving incredible meals since 2011. Our mission is to
+            keep you smiling with every bite. Make yourself at a feel good meal
+            today!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Taste Section -->
+    <section class="taste">
+      <div class="taste-container">
+        <div class="taste-content">
+          <h2>A Matter of <span>Taste</span></h2>
+          <p>
+            We pride ourselves on our regulars have been coming back for more.
+            Word of mouth has been our best friend. And many happy mouths are
+            the best ambassadors!
+          </p>
+        </div>
+        <div class="taste-features">
+          <div class="feature-item">
+            <div class="feature-number">1</div>
+            <h3>Organic Seasonal Ingredients</h3>
+            <p>
+              We source only the freshest local ingredients, ensuring the best
+              quality in every dish.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-number">2</div>
+            <h3>Delicious Food, Pleased Customers</h3>
+            <p>
+              Our priority is to give you fresh and superior quality, every
+              single day.
+            </p>
+          </div>
+          <div class="feature-item">
+            <div class="feature-number">3</div>
+            <h3>Artisan Beverages</h3>
+            <p>
+              From our crafted coffee to our signature smoothies, we serve only
+              the best drinks.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+      <h2>On the <span>Menu</span></h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&h=200&fit=crop"
+            alt="Gourmet Burgers"
+          />
+          <div class="menu-card-content">
+            <h3>Gourmet Burgers</h3>
+            <p>Juicy, flavorful burgers cooked to perfection.</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=300&h=200&fit=crop"
+            alt="Chicken Wings"
+          />
+          <div class="menu-card-content">
+            <h3>Chicken Wings</h3>
+            <p>Crispy wings with amazing sauces.</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=300&h=200&fit=crop"
+            alt="Thirst Quenchers"
+          />
+          <div class="menu-card-content">
+            <h3>Thirst Quenchers</h3>
+            <p>Refreshing drinks and cocktails.</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=300&h=200&fit=crop"
+            alt="Salad Wraps"
+          />
+          <div class="menu-card-content">
+            <h3>Salad Wraps</h3>
+            <p>Fresh, healthy wraps with crisp vegetables.</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=300&h=200&fit=crop"
+            alt="Pasta Classics"
+          />
+          <div class="menu-card-content">
+            <h3>Pasta Classics</h3>
+            <p>Traditional Italian pasta dishes.</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&h=200&fit=crop"
+            alt="Pizza Bestsellers"
+          />
+          <div class="menu-card-content">
+            <h3>Pizza Bestsellers</h3>
+            <p>Hand-tossed pizzas with premium toppings.</p>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img
+            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=300&h=200&fit=crop"
+            alt="Desserts"
+          />
+          <div class="menu-card-content">
+            <h3>Desserts</h3>
+            <p>Sweet treats to satisfy your cravings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community" id="rating">
+      <h2>From Our <span>Community</span></h2>
+      <div class="community-grid">
+        <div class="community-card">
+          <img
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop"
+            alt="Customer"
+          />
+          <h3>Mara, regular since 2015</h3>
+          <p>
+            "I've been coming here for years, and the quality never disappoints.
+            The burgers are to die for!"
+          </p>
+        </div>
+        <div class="community-card">
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop"
+            alt="Customer"
+          />
+          <h3>Brook, new in town</h3>
+          <p>
+            "Just moved here and found this gem. The atmosphere is incredible
+            and the food even better!"
+          </p>
+        </div>
+        <div class="community-card">
+          <img
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop"
+            alt="Customer"
+          />
+          <h3>Steffi, five around the corner</h3>
+          <p>
+            "This is my go-to spot for lunch. Great service, amazing food, and
+            the prices are unbeatable!"
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <h2>Swing by soon!</h2>
+      <div class="footer-info">
+        <h3>The Foodie Club</h3>
+        <p>Delicious Street, Foodville, Madhyapur Thimi-5, Bhaktapur</p>
+
+        <h3>Email Address</h3>
+        <p>Angrybird12fly@gmail.com</p>
+        <p>Sahanshrestha007@gmail.com</p>
+
+        <h3>Phone Number</h3>
+        <p>9849860491</p>
+
+        <strong>Connect with Foodie Club</strong><br />
+        <ul class="social_media">
+          <li>
+            <a
+              href="https://www.facebook.com/sahan.stha.7"
+              target="_blank"
+              class="fb-icon"
+            >
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.youtube.com/@SahanShrestha-21"
+              target="_blank"
+              class="youtube"
+            >
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.linkedin.com/in/sahan-shrestha-3606273a2"
+              target="_blank"
+              class="linkedin"
+            >
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.instagram.com/sahan_shrestha21?igsh=MTQwaHVqMW43OTA2Zg=="
+              target="_blank"
+              class="instagram"
+            >
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 The Foodie Club. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Preloader
+      window.addEventListener("load", () => {
+        const preloader = document.getElementById("preloader");
+        setTimeout(() => {
+          preloader.classList.add("fade-out");
+          setTimeout(() => {
+            preloader.style.display = "none";
+          }, 500);
+        }, 2000);
+      });
+
+      // Mobile Menu Toggle
+      const mobileMenu = document.getElementById("mobile-menu");
+      const navLinks = document.getElementById("nav-links");
+
+      mobileMenu.addEventListener("click", () => {
+        mobileMenu.classList.toggle("active");
+        navLinks.classList.toggle("active");
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("active");
+          navLinks.classList.remove("active");
+        });
+      });
+
+      // Navbar scroll effect
+      const navbar = document.getElementById("navbar");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
